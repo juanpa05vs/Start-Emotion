@@ -1,0 +1,10 @@
+CP-26 · Protección CSRF en formularios
+Estado: sin sesión; peticiones POST reales a /login.
+
+  POST /login sin campo _token            -> HTTP 419
+  POST /login con _token inválido         -> HTTP 419
+
+El middleware VerifyCsrfToken del grupo `web` rechaza la petición antes de
+procesar el login. No se crea sesión ni se procesan credenciales.
+
+Conclusión: APROBADO. Los POST sin token CSRF válido se rechazan con 419.

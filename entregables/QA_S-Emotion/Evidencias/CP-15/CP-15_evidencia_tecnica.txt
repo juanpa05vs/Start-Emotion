@@ -1,0 +1,15 @@
+CP-15 · Cuestionario SISCO con respuestas faltantes
+Usuario: estudiante.c.prueba@example.com (id 2) autenticado.
+Petición real: POST /evaluacion-psicometrica (Accept: application/json)
+enviando únicamente e_sobrecarga=3.
+
+Resultado observado: HTTP 422
+  errors: e_evaluaciones, e_tiempo, e_profesores, s_fatiga, s_ansiedad,
+          s_concentracion, s_frustracion, a_resolucion, a_comunicacion
+  (todos los reactivos obligatorios faltantes)
+
+Verificación en BD: no se creó ninguna fila en evaluaciones_psicometricas.
+(Véase CP-16_evidencia para el alta válida del mismo endpoint.)
+
+Conclusión: APROBADO. La validación de servidor exige todos los reactivos y
+no registra una evaluación incompleta.

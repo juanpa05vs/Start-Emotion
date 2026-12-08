@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Carbon\CarbonPeriod;
 use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 
 class EmocionController extends Controller
 {
@@ -139,12 +140,15 @@ class EmocionController extends Controller
         if (in_array($emocion, ['ira', 'ansioso', 'felicidad', 'entusiasta'], true)) {
             $ajuste = $energia / 5; // A mayor intensidad en estas, se acentúa su naturaleza
 
-            return round(min(100, $base + $ajuste));
+            return round(max(0, min(100, $base + $ajuste)));
         }
 
         $ajuste = (100 - $energia) / 3; // En las pasivas, menos energía implica más estrés interno
 
-        return round($base + $ajuste);
+        // La ruta valida energía entre 1 y 100, pero el cálculo se acota también
+        // aquí: un valor fuera de rango no debe poder producir un estrés >100 ni
+        // negativo (defensa en profundidad si se llama al motor desde otro sitio).
+        return round(max(0, min(100, $base + $ajuste)));
     }
 
     public function verCalendario()
@@ -210,7 +214,7 @@ class EmocionController extends Controller
     {
         $request->validate([
             'ids' => 'required|array',
-            'ids.*' => 'integer|exists:registros_emociones,id',
+            'ids.*' => ['integer', Rule::exists('registros_emociones', 'id')->where('user_id', auth()->id())],
         ]);
 
         auth()->user()->emociones()->whereIn('id', $request->ids)->delete();

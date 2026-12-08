@@ -1,6 +1,6 @@
 @extends('layouts.app_auth')
 
-@section('title', 'S-Emotion | Iniciar sesión')
+@section('title', 'Start-Emotion | Iniciar sesión')
 
 @section('content')
 
@@ -120,3 +120,4 @@
     });
 </script>
 @endpush
+

@@ -639,12 +639,163 @@ function conectarMenuLateral() {
   limpiar();
 }
 
+function conectarIntroBienvenida() {
+  const overlay = document.getElementById('intro-start-emotion');
+  if (!overlay) return;
+
+  const video = document.getElementById('intro-start-emotion-video');
+  const skip = document.getElementById('intro-start-emotion-skip');
+  if (!video || !skip) {
+    overlay.remove();
+    return;
+  }
+
+  const clave = 'start-emotion:intro:v1';
+  const reducir = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  let visto = false;
+  try {
+    visto = sessionStorage.getItem(clave) === '1';
+  } catch (error) {
+    visto = true;
+  }
+
+  if (visto || reducir) {
+    overlay.remove();
+    return;
+  }
+
+  let marcado = false;
+  try {
+    sessionStorage.setItem(clave, '1');
+    marcado = true;
+  } catch (error) {
+    overlay.remove();
+    return;
+  }
+
+  if (!marcado) {
+    overlay.remove();
+    return;
+  }
+
+  const principal = document.querySelector('main');
+  const focoAnterior = document.activeElement;
+  let cerrado = false;
+  let temporizadorInicio = null;
+  let temporizadorSeguridad = null;
+  let seMostro = false;
+
+  const limpiarTemporizadores = () => {
+    if (temporizadorInicio) {
+      clearTimeout(temporizadorInicio);
+      temporizadorInicio = null;
+    }
+    if (temporizadorSeguridad) {
+      clearTimeout(temporizadorSeguridad);
+      temporizadorSeguridad = null;
+    }
+  };
+
+  const cerrar = () => {
+    if (cerrado) return;
+    cerrado = true;
+
+    limpiarTemporizadores();
+    document.removeEventListener('keydown', alTeclado);
+    video.removeEventListener('ended', cerrar);
+    video.removeEventListener('error', cerrar);
+
+    try {
+      video.pause();
+    } catch (error) {
+      // Ignorar: el elemento puede no estar listo.
+    }
+    video.removeAttribute('src');
+    video.load();
+
+    overlay.classList.add('intro-start-emotion--closing');
+    window.setTimeout(() => {
+      overlay.remove();
+      if (seMostro) {
+        const destino = document.querySelector('h1, h2, a, button');
+        if (destino && typeof destino.focus === 'function') {
+          destino.focus({ preventScroll: true });
+        }
+      }
+    }, 180);
+
+    document.body.style.overflow = '';
+    if (principal) {
+      principal.removeAttribute('inert');
+      principal.removeAttribute('aria-hidden');
+    }
+  };
+
+  const alTeclado = (evento) => {
+    if (evento.key === 'Escape') {
+      evento.preventDefault();
+      cerrar();
+    }
+  };
+
+  try {
+    overlay.hidden = false;
+    seMostro = true;
+    if (principal) {
+      principal.setAttribute('inert', '');
+      principal.setAttribute('aria-hidden', 'true');
+    }
+    document.body.style.overflow = 'hidden';
+
+    const vertical = window.matchMedia('(orientation: portrait)').matches || window.innerHeight > window.innerWidth;
+    const origen = vertical
+      ? overlay.dataset.srcVertical
+      : overlay.dataset.srcHorizontal;
+
+    if (!origen) {
+      cerrar();
+      return;
+    }
+
+    video.src = origen;
+    video.load();
+
+    skip.focus({ preventScroll: true });
+
+    temporizadorInicio = window.setTimeout(() => {
+      cerrar();
+    }, 3000);
+
+    temporizadorSeguridad = window.setTimeout(() => {
+      cerrar();
+    }, 8000);
+
+    video.addEventListener('ended', cerrar, { once: true });
+    video.addEventListener('error', cerrar, { once: true });
+    skip.addEventListener('click', cerrar, { once: true });
+    document.addEventListener('keydown', alTeclado);
+
+    video.play().then(() => {
+      if (temporizadorInicio) {
+        clearTimeout(temporizadorInicio);
+        temporizadorInicio = null;
+      }
+    }).catch(() => {
+      cerrar();
+    });
+  } catch (error) {
+    cerrar();
+  }
+}
+
 function iniciar() {
   conectarModulos();
   conectarEnviosUnicos();
   conectarIntensidad();
   conectarPlegables();
   conectarMenuLateral();
+  conectarIntroBienvenida();
 }
 
 if (document.readyState === 'loading') {

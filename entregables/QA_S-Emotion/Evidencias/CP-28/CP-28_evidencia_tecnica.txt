@@ -1,0 +1,25 @@
+CP-28 · Diseño responsivo (360 / 390 / 768 / 1024 px)
+Método: se cargaron las vistas reales dentro de iframes del mismo origen con
+ancho 360, 390, 768 y 1024 px, de modo que se aplican de verdad las media
+queries del CSS. Se midió el desbordamiento horizontal y el elemento más ancho.
+
+/LOGIN (sin sesión):
+  360px  scrollWidth=360  clientWidth=360  overflowX=false  elemento más ancho: ninguno
+  390px  scrollWidth=390  clientWidth=390  overflowX=false  ninguno
+  768px  scrollWidth=768  clientWidth=768  overflowX=false  ninguno
+  1024px scrollWidth=1024 clientWidth=1024 overflowX=false  ninguno
+
+/DASHBOARD (Estudiante A):
+  360px  scrollWidth=354  clientWidth=354  overflowX=false  ninguno
+  390px  scrollWidth=384  clientWidth=384  overflowX=false  ninguno
+  768px  scrollWidth=762  clientWidth=762  overflowX=false  ninguno
+  1024px scrollWidth=1024 clientWidth=1024 overflowX=false ninguno
+
+En las cuatro anchuras el contenido cabe sin scroll horizontal y sin elementos
+desbordados. Las capturas CP-28_01/CP-28_02 muestran las cuatro anchuras
+lado a lado.
+
+Limitación: no se dispone de emulación de dispositivo físico; la comprobación se
+hace con anchos de iframe reales (equivalentes a viewport en escritorio).
+
+Conclusión: APROBADO.

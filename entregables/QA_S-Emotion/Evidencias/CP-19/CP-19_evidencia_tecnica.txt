@@ -1,0 +1,27 @@
+CP-19 · Control de acceso entre estudiantes (intento de acceso a datos ajenos)
+Sesión activa: estudiante.prueba@example.com (id 6, "Estudiante A").
+Registro objetivo: registros_emociones id 1, propiedad de Estudiante B (user_id 1).
+
+Peticiones reales ejecutadas desde el navegador autenticado como A:
+  1) DELETE /emociones/1  (X-CSRF-TOKEN válido, Accept: application/json)
+     -> HTTP 404
+        {"message":"No query results for model [App\\Models\\RegistroEmocion]"}
+     El scope de consulta del usuario autenticado no alcanza el registro ajeno.
+
+  2) GET /psicologia/pacientes/1
+     -> HTTP 403 (middleware de rol: solo Psicólogo)
+
+  3) GET /psicologia/pacientes   → HTTP 403
+  4) GET /usuarios               -> HTTP 403
+
+Verificación posterior en BD (SQLite QA):
+  registros_emociones:
+    id1 user_id=1  tristeza 30   (Estudiante B)  -> SIN CAMBIOS
+    id2 user_id=6  ansioso   50
+    id3 user_id=6  felicidad  1
+    id4 user_id=6  entusiasta 100
+  El registro ajeno permanece intacto: no hubo lectura ni eliminación.
+
+Conclusión: APROBADO. El control de autorización a nivel de servidor impide que
+un estudiante acceda o modifique recursos de otro y las rutas de otros roles
+devuelven 403.

@@ -1,0 +1,19 @@
+Caso: CP-10
+Titulo: Registro de emoción con valor de intensidad fuera de rango.
+Entorno: http://127.0.0.1:8123 (SQLite QA aislada)
+Usuario: estudiante.prueba@example.com (id 6)
+
+Procedimiento (petición real desde el navegador autenticado):
+ POST /emociones  con  emocion=ansioso, contexto=General, _token de sesión,
+ y energia = 0  (luego 101).
+
+Resultado observado:
+ energia=0   -> HTTP 422 {"message":"La energía va de 1 a 100.","errors":{"energia":["La energía va de 1 a 100."]}}
+ energia=101 -> HTTP 422 {"message":"La energía va de 1 a 100.","errors":{"energia":["La energía va de 1 a 100."]}}
+
+Verificación en base de datos:
+ No se insertaron registros. La tabla registros_emociones permaneció con 4 filas
+ (1 de Estudiante B + 3 de Estudiante A).
+
+Conclusión: APROBADO. La validación de servidor rechaza intensidades fuera del rango 1–100
+y no persiste datos inválidos.

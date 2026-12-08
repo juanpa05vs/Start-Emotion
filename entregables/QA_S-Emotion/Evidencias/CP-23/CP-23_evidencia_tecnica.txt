@@ -1,0 +1,14 @@
+CP-23 · Rol no autorizado intenta acceder a la administración
+Usuario: estudiante.prueba@example.com (id 6, Estudiante A) autenticado.
+
+Peticiones reales (sesión de estudiante):
+  GET /usuarios                     -> HTTP 403
+  GET /admin/feedback               -> HTTP 403
+  GET /admin/validacion-cientifica  -> HTTP 403
+
+Las rutas de administración están bajo el middleware `role:Administrador`
+(routes/web.php, líneas 126-140). El estudiante no puede listar ni administrar
+usuarios ni ver el panel de administración.
+
+Conclusión: APROBADO. El control de rol se aplica en el servidor (403), no solo
+ocultando enlaces en la interfaz.

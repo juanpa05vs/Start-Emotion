@@ -1,0 +1,19 @@
+CP-24 · Acceso a rutas protegidas sin autenticación
+Estado: sin sesión (logout previo).
+
+Prueba 1 (navegación real): abrir http://127.0.0.1:8123/dashboard
+  Resultado: redirige a /login (título "S-Emotion | Iniciar sesión").
+
+Prueba 2 (peticiones reales a rutas protegidas, todas siguieron la redirección):
+  /historial                 -> final /login
+  /mi-privacidad             -> final /login
+  /evaluacion-psicometrica   -> final /login
+  /terminal/minijuegos       -> final /login
+  /psicologia/pacientes      -> final /login
+  /usuarios                  -> final /login
+  /configuracion             -> final /login
+
+Todas las rutas están bajo el middleware `auth` (routes/web.php línea 21/144);
+sin sesión Laravel redirige a la ruta `login` sin exponer contenido.
+
+Conclusión: APROBADO. Ninguna ruta protegida se sirve sin sesión válida.

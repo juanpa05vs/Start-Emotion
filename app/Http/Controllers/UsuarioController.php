@@ -78,7 +78,7 @@ class UsuarioController extends Controller
 
             return redirect()->route('usuarios.index')->with('success', 'Rol actualizado.');
         } catch (\Exception $e) {
-            Log::warning('Fallo en sincronización de roles Spatie', ['user_id' => $user->id, 'exception' => $e->getMessage()]);
+            Log::warning('Fallo en sincronización de roles Spatie', ['user_id' => $user->id, 'exception' => $e::class]);
 
             return redirect()->route('usuarios.index')->with('error', 'No se pudo actualizar el rol.');
         }

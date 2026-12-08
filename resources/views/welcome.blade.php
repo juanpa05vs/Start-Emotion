@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>S-Emotion | Acompañamiento emocional</title>
+    <title>Start-Emotion | Acompañamiento emocional</title>
     <meta name="description" content="Registra cómo te sientes y compártelo con quien te acompaña, solo cuando tú lo decidas.">
 
     <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Rajdhani:wght@300;500;600;700&display=swap" rel="stylesheet">
@@ -21,6 +21,53 @@
 
     <style>
         :root { --neon-accent: #22d3ee; --neon-accent-rgb: 34, 211, 238; }
+
+        .intro-start-emotion {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #050816;
+            padding: max(1rem, env(safe-area-inset-top)) max(1rem, env(safe-area-inset-right)) max(1rem, env(safe-area-inset-bottom)) max(1rem, env(safe-area-inset-left));
+            transition: opacity 180ms ease;
+        }
+
+        .intro-start-emotion[hidden] { display: none; }
+
+        .intro-start-emotion--closing { opacity: 0; pointer-events: none; }
+
+        .intro-start-emotion__video {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+
+        .intro-start-emotion__skip {
+            position: absolute;
+            top: max(1rem, env(safe-area-inset-top));
+            right: max(1rem, env(safe-area-inset-right));
+            min-height: 44px;
+            min-width: 44px;
+            padding: 0.6rem 1rem;
+            border-radius: 0.75rem;
+            border: 1px solid rgba(255,255,255,0.18);
+            background: rgba(0,0,0,0.45);
+            color: #e5e7eb;
+            font-size: 0.875rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .intro-start-emotion__skip:focus-visible {
+            outline: 2px solid #22d3ee;
+            outline-offset: 2px;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .intro-start-emotion { transition: none; }
+        }
     </style>
 </head>
 
@@ -41,13 +88,11 @@
             {{-- Marca. El guion y el nombre van en el acento, que sale del token
                  y no de un hexadecimal fijo: así el cambio de tema también
                  llega a la portada. --}}
-            <div class="flex items-baseline gap-3 mb-10">
-                <h1 class="font-orbitron text-4xl sm:text-5xl font-black tracking-tighter adaptive-title">
-                    S<span class="text-accent-text">-</span>EMOTION
-                </h1>
-                <span class="hidden sm:inline text-[10px] uppercase tracking-[0.3em] text-gray-500 font-semibold">
+            <div class="mb-8">
+                <x-brand-logo variant="welcome" />
+                <p class="mt-3 text-[11px] uppercase tracking-[0.3em] text-gray-500 font-semibold">
                     Acompañamiento emocional
-                </span>
+                </p>
             </div>
 
             <h2 class="text-2xl sm:text-3xl font-bold leading-snug tracking-tight adaptive-title max-w-xl">
@@ -56,7 +101,7 @@
             </h2>
 
             <p class="mt-5 text-gray-400 text-[15px] leading-relaxed max-w-xl">
-                S-Emotion es una herramienta de acompañamiento emocional. Sirve para
+                Start-Emotion es una herramienta de acompañamiento emocional. Sirve para
                 trabajar con un profesional de psicología, con datos que tú decides
                 compartir en cada momento.
             </p>
@@ -115,5 +160,22 @@
             </p>
         </div>
     </main>
+
+@guest
+<div id="intro-start-emotion" class="intro-start-emotion" hidden
+     data-src-vertical="{{ asset('media/brand/StartEmotion_LogoReveal_movil_1080x1920.mp4') }}"
+     data-src-horizontal="{{ asset('media/brand/StartEmotion_LogoReveal_oscuro_1920x1080.mp4') }}">
+    <video id="intro-start-emotion-video"
+           class="intro-start-emotion__video"
+           playsinline
+           muted
+           preload="none"
+           aria-hidden="true"></video>
+    <button type="button" id="intro-start-emotion-skip" class="intro-start-emotion__skip">
+        Omitir
+    </button>
+</div>
+@endguest
 </body>
 </html>
+

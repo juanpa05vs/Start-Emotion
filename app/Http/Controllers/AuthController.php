@@ -124,6 +124,8 @@ class AuthController extends Controller
             'contrasena' => 'required|min:8|confirmed',
             'rol' => 'required|in:'.User::TIPO_ESTUDIANTE.','.User::TIPO_PSICOLOGO.','.User::TIPO_ADMINISTRADOR,
             'admin_token' => $esEstudiante ? 'nullable' : 'required|string|max:255',
+        ], [
+            'correo.unique' => 'Si tu correo ya está registrado, entra con él.',
         ]);
 
         if ($validator->fails()) {

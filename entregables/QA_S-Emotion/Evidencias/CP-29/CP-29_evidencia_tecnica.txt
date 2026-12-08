@@ -1,0 +1,20 @@
+CP-29 · Navegación con teclado y visibilidad del foco
+Vista: /login. Se recorrió con la tecla Tab y se inspeccionó
+document.activeElement y el estilo de foco de cada elemento.
+
+Orden de tabulación observado:
+  1. Enlace del logotipo (S-EMOTION)
+  2. Enlace "Volver al inicio"
+  3. Campo correo        (input#correo, type=email)
+  4. Campo contrasena    (input#contrasena, type=password)
+  5. Botón mostrar/ocultar contraseña (button#togglePassword)
+  6. Selector rol        (select#rol)
+  7. Botón "Entrar al sistema" (type=submit)
+  8. Enlace "Crear una cuenta"
+
+Todos los elementos recibieron un contorno de foco visible
+(outline: 2px solid rgb(34,211,238) o equivalente), es decir, el foco del teclado
+no se elimina ni queda invisible. El orden sigue el flujo lógico del formulario
+y no queda ningún control interactivo fuera de la secuencia.
+
+Conclusión: APROBADO.

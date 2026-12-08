@@ -8,9 +8,9 @@
 
     {{-- El nombre del proyecto aparecía en el título de varias pantallas con
          dos formas distintas: quien navega por pestañas o marcadores veía
-         «Start-Emotion» en unas y «S-Emotion» en otras. --}}
-    <title>@yield('title', 'S-Emotion | Acompañamiento emocional')</title>
-    <meta name="description" content="@yield('description', 'S-Emotion es tu espacio para registrar cómo te sientes, ver tu evolución y decidir qué compartes y con quién.')">
+         «Start-Emotion» en unas y «Start-Emotion» en otras. --}}
+    <title>@yield('title', 'Start-Emotion | Acompañamiento emocional')</title>
+    <meta name="description" content="@yield('description', 'Start-Emotion es tu espacio para registrar cómo te sientes, ver tu evolución y decidir qué compartes y con quién.')">
 
     {{-- RECURSOS EXTERNOS --}}
     <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Rajdhani:wght@300;500;700&display=swap" rel="stylesheet">
@@ -98,7 +98,7 @@
         <header class="menu-cabecera sticky top-0 z-30 flex items-center justify-between gap-3 border-b px-4 py-3 backdrop-blur-2xl lg:hidden">
             <a href="{{ $user ? route($user->rutaDeInicio()) : route('dashboard') }}" class="group flex items-center">
                 <span class="font-orbitron text-lg font-black tracking-tighter adaptive-title">
-                    S-<span class="text-accent-text">EMOTION</span>
+                    <x-brand-logo variant="mobile" />
                 </span>
             </a>
 
@@ -139,7 +139,7 @@
                     {{-- El nombre del producto sí lleva Orbitron: es el único
                          elemento de la barra que actúa como título. --}}
                     <h2 class="relative font-orbitron text-xl font-black tracking-tighter adaptive-title">
-                        S-<span class="text-accent-text">EMOTION</span>
+                        <x-brand-logo variant="sidebar" />
                     </h2>
 
                     {{-- El tipo de cuenta va en Rajdhani, no en Orbitron: es una
@@ -289,3 +289,7 @@
     @stack('scripts')
 </body>
 </html>
+
+
+
+

@@ -1,0 +1,15 @@
+CP-21 · Profesional sin autorización intenta abrir una ficha ajena
+Profesional: profesional.prueba@example.com (id 3, P1) autenticado.
+Recurso objetivo: consentimiento id 1 = estudiante id 1 (Estudiante B) con
+profesional id 4 (Profesional 2). P1 NO es parte de ese consentimiento.
+
+Petición real: GET /psicologia/pacientes/1  (sesión de P1)
+Resultado observado: HTTP 403 — página "403 · ACCESO NO PERMITIDO".
+El controlador compara `$consentimiento->profesional_id === $profesional->id`
+y aborta con 403; no se devuelve ningún dato de la Estudiante B.
+
+Además, en /psicologia/pacientes la Estudiante B no aparece en el listado
+(el listado filtra por profesional_id = P1).
+
+Conclusión: APROBADO. No hay acceso a datos de un estudiante que no otorgó
+consentimiento a este profesional.

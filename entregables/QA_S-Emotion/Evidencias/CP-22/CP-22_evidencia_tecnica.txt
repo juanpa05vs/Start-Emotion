@@ -1,0 +1,18 @@
+CP-22 · Revocación del consentimiento y cese inmediato del acceso
+Estudiante: estudiante.prueba@example.com (id 6, A) autenticada.
+
+Flujo real ejecutado:
+1. A abre /mi-privacidad: ve el consentimiento vigente con P1 y el botón
+   "RETIRAR ACCESO" (form POST /mi-privacidad/consentimientos/2/revocar).
+2. El formulario pide confirmación ("¿Retirar el acceso? Profesional Uno Prueba
+   dejará de ver tus datos de inmediato.").
+3. A confirma. Mensaje: "Retiraste tu consentimiento. Tu profesional ya no
+   puede ver tus datos."
+4. Verificación en BD (SQLite QA): consentimiento id 2 queda con
+   revocado_en = 2026-10-15 23:08:09 y motivo "QA CP-22 revocación".
+5. P1 vuelve a /psicologia/pacientes: "Todavía no atiendes a nadie" y la lista
+   queda vacía (A ya no aparece).
+6. P1 intenta GET /psicologia/pacientes/2: HTTP 403.
+
+Conclusión: APROBADO. La revocación es efectiva de inmediato y el profesional
+pierde todo acceso a los datos del estudiante.

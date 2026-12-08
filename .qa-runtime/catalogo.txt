@@ -1,0 +1,1487 @@
+﻿
+
+
+-400050-52387500
+TECNOLÓGICO DE ESTUDIOS SUPERIORES
+DE VALLE DE BRAVO
+
+INGENIERIA EN SISTEMAS COMPUTACIONALES
+
+TALLER DE INVESTIGACION II
+UNIDAD III. PRESENTACIÓN DEL INFORME DE INVESTIGACIÓN
+
+DISEÑOS DE CASOS DE PRUEBA – SISTEMA S-EMOTION
+
+DOCENTE:
+DRA. MARIANA CAROLYN CRUZ MENDOZA
+
+PRESENTA:
+GARFIAS PÉREZ KAROL CHARBEL
+LUNA SALINAS DAVID
+VELAZQUEZ SANTANA JUAN PABLO
+
+SEPTIMO SEMESTRE
+
+702
+
+Valle de Bravo, México, 16 de octubre de 2026
+
+Índice de contenido
+1. Introducción3
+2. Objetivos3
+3. Alcance y límites3
+4. Estrategia y técnicas de prueba3
+5. Ambiente y datos de prueba4
+6. Convenciones del catálogo4
+7. Matriz general de casos de prueba4
+8. Casos de prueba detallados5
+9. Matriz de trazabilidad de requisitos15
+10. Criterios de entrada y salida16
+11. Formato de registro de ejecución16
+12. Registro y espacios para evidencias17
+13. Conclusión18
+Índice navegable. Los números de página corresponden a esta edición; actualízalos si modificas el documento.
+Introducción
+S-Emotion es una plataforma de acompañamiento emocional en la que estudiantes registran cómo se sienten y consultan su seguimiento. El sistema incluye áreas de autenticación, registro emocional, historial y acceso a evaluaciones y actividades; también contempla controles para el acceso a información compartida con profesionales de psicología.
+El diseño de casos de prueba establece qué se evaluará, bajo qué condiciones, con qué datos y qué resultado se considerará aceptable. La planificación contempla recorridos válidos e inválidos, valores límite, privacidad, autorización y atributos de calidad; su finalidad es detectar defectos y permitir una verificación reproducible frente a requisitos.
+
+Objetivos
+Objetivo general
+Diseñar escenarios y casos de prueba estructurados para evaluar el cumplimiento de los requisitos funcionales y no funcionales de S-Emotion, definiendo precondiciones, entradas, procedimientos, resultados esperados y criterios de aceptación.
+Objetivos específicos
+Verificar registro, inicio y cierre de sesión, así como restricciones de acceso por rol.
+Comprobar captura, validación, persistencia y consulta de registros emocionales.
+Preparar la evaluación de cuestionarios y actividades interactivas cuando estén implementados.
+Evaluar privacidad, autorización y la protección de datos compartidos.
+Considerar seguridad HTTPS, CSRF, limitación de intentos, accesibilidad, diseño responsive y rendimiento.
+Establecer una matriz de trazabilidad y formatos reproducibles para registrar evidencias.
+
+Alcance y límites
+El catálogo incluye 30 casos organizados en seis áreas. Se probarán con cuentas y datos sintéticos en un entorno aislado de producción. La existencia de una interfaz visible no sustituye la comprobación de que su backend y las reglas de autorización estén implementados.
+Área
+ | Casos
+ | Observación
+ | 
+Autenticación
+ | CP-01 a CP-06
+ | Registro, credenciales y sesiones
+ | 
+Registro emocional
+ | CP-07 a CP-11
+ | Validación y guardado de emociones
+ | 
+Historial
+ | CP-12 a CP-13
+ | Consulta y estado vacío
+ | 
+Evaluaciones
+ | CP-14 a CP-16
+ | Confirmar alcance real del cuestionario SISCO
+ | 
+Actividades
+ | CP-17 a CP-18
+ | Confirmar progreso y reglas de minijuegos
+ | 
+Privacidad, roles y calidad
+ | CP-19 a CP-30
+ | Consentimiento, accesos, HTTPS y requisitos no funcionales
+ | 
+
+Fuera de alcance: pruebas con información clínica real, diagnósticos psicológicos, auditorías de penetración, pruebas destructivas en producción y validación de algoritmos de inteligencia artificial no especificados para la versión evaluada.
+
+Estrategia y técnicas de prueba
+Técnica
+ | Aplicación prevista
+ | Criterio
+ | 
+Caja negra
+ | Formularios, rutas y flujos
+ | Validar salida observable frente a entradas
+ | 
+Partición de equivalencia
+ | Campos obligatorios y válidos
+ | Casos representativos válidos / inválidos
+ | 
+Valores límite
+ | Porcentaje de intensidad
+ | Mínimo, máximo y fuera de rango
+ | 
+Transición de estados
+ | Sesiones, consentimiento, minijuegos
+ | Efecto de cada transición
+ | 
+Integración
+ | Laravel y base de datos de pruebas
+ | Persistencia y consulta correctas
+ | 
+Seguridad
+ | Autenticación, permisos, HTTPS, CSRF
+ | Denegación apropiada de accesos
+ | 
+No funcional
+ | Responsive, teclado, rendimiento
+ | Cumplimiento de umbrales definidos
+ | 
+
+
+Ambiente y datos de prueba
+Elemento
+ | Configuración de referencia
+ | 
+Aplicación
+ | S-Emotion · Laravel 11 / PHP 8.4
+ | 
+Frontend
+ | Plantillas Blade, CSS y JavaScript
+ | 
+Persistencia
+ | MySQL de prueba o base aislada
+ | 
+Navegadores
+ | Microsoft Edge y, si están disponibles, Chrome y Firefox
+ | 
+Usuarios
+ | Estudiante A, estudiante B, profesional, administrador y visitante (todos sintéticos)
+ | 
+Datos
+ | Correos example.com, contraseñas ficticias y registros emocionales inventados
+ | 
+Precauciones
+ | Sin credenciales reales, tokens, datos clínicos ni cambios en producción
+ | 
+
+Los límites (p. ej., intensidad 0–100), las reglas del cuestionario, la persistencia de minijuegos y los tiempos de respuesta se deben confirmar en la especificación de requisitos. Donde aún no exista una regla validada, el resultado esperado se formula condicionalmente.
+
+Convenciones del catálogo
+Campo
+ | Definición
+ | 
+ID / módulo
+ | Código único del caso y área funcional
+ | 
+Requisito
+ | Identificador provisional RF o RNF, por validar contra la especificación oficial
+ | 
+Tipo / técnica
+ | Enfoque aplicado al diseño
+ | 
+Prioridad
+ | Alta o media conforme al impacto del defecto
+ | 
+Precondiciones
+ | Estado inicial necesario
+ | 
+Datos de prueba
+ | Entradas sintéticas reproducibles
+ | 
+Procedimiento
+ | Pasos que seguirá la persona evaluadora
+ | 
+Resultado esperado
+ | Comportamiento verificable
+ | 
+Criterio de aceptación
+ | Condición que permite marcar el caso como aprobado
+ | 
+Evidencia y estado
+ | Campos reservados para la ejecución posterior
+ | 
+
+Estados permitidos: No ejecutado · Aprobado · Fallido · Bloqueado · No aplicable (con justificación).
+
+Matriz general de casos de prueba
+La siguiente matriz es el inventario maestro. Los 30 escenarios se documentan individualmente en el capítulo 8.
+ID
+ | Escenario
+ | Módulo
+ | Prioridad
+ | 
+CP-01
+ | Registro con datos válidos
+ | Autenticación
+ | Alta
+ | 
+CP-02
+ | Registro con campos obligatorios vacíos
+ | Autenticación
+ | Alta
+ | 
+CP-03
+ | Registro con correo duplicado
+ | Autenticación
+ | Alta
+ | 
+CP-04
+ | Inicio de sesión con credenciales válidas
+ | Autenticación
+ | Alta
+ | 
+CP-05
+ | Inicio de sesión con contraseña incorrecta
+ | Autenticación
+ | Alta
+ | 
+CP-06
+ | Cierre de sesión e invalidación
+ | Autenticación
+ | Alta
+ | 
+CP-07
+ | Registro de emoción válida
+ | Registro emocional
+ | Alta
+ | 
+CP-08
+ | Intensidad emocional mínima
+ | Registro emocional
+ | Alta
+ | 
+CP-09
+ | Intensidad emocional máxima
+ | Registro emocional
+ | Alta
+ | 
+CP-10
+ | Intensidad fuera de rango
+ | Registro emocional
+ | Alta
+ | 
+CP-11
+ | Formulario emocional incompleto
+ | Registro emocional
+ | Alta
+ | 
+CP-12
+ | Consulta del historial emocional
+ | Historial
+ | Alta
+ | 
+CP-13
+ | Historial sin registros
+ | Historial
+ | Media
+ | 
+CP-14
+ | Acceso al cuestionario SISCO
+ | Evaluaciones
+ | Media
+ | 
+CP-15
+ | Cuestionario con respuestas faltantes
+ | Evaluaciones
+ | Alta
+ | 
+
+
+ID
+ | Escenario
+ | Módulo
+ | Prioridad
+ | 
+CP-16
+ | Envío de evaluación completa
+ | Evaluaciones
+ | Alta
+ | 
+CP-17
+ | Ingreso a minijuego interactivo
+ | Actividades
+ | Media
+ | 
+CP-18
+ | Interrupción de actividad
+ | Actividades
+ | Media
+ | 
+CP-19
+ | Estudiante intenta ver registros ajenos
+ | Privacidad
+ | Alta
+ | 
+CP-20
+ | Profesional autorizado consulta datos compartidos
+ | Privacidad
+ | Alta
+ | 
+CP-21
+ | Profesional sin autorización consulta registros
+ | Privacidad
+ | Alta
+ | 
+CP-22
+ | Revocación del permiso para compartir
+ | Privacidad
+ | Alta
+ | 
+CP-23
+ | Rol no autorizado intenta administrar
+ | Roles y permisos
+ | Alta
+ | 
+CP-24
+ | Ruta protegida sin autenticación
+ | Roles y permisos
+ | Alta
+ | 
+CP-25
+ | Formulario de acceso exclusivamente HTTPS
+ | Seguridad y calidad
+ | Alta
+ | 
+CP-26
+ | Protección CSRF de formulario
+ | Seguridad y calidad
+ | Alta
+ | 
+CP-27
+ | Límite de intentos de autenticación
+ | Seguridad y calidad
+ | Alta
+ | 
+CP-28
+ | Presentación responsive en móvil
+ | Seguridad y calidad
+ | Media
+ | 
+CP-29
+ | Navegación con teclado
+ | Seguridad y calidad
+ | Media
+ | 
+CP-30
+ | Respuesta bajo carga controlada
+ | Seguridad y calidad
+ | Media
+ | 
+
+
+Casos de prueba detallados
+Cada ficha está diseñada para usarse en una ejecución posterior. Todos los resultados reales y evidencias se dejan intencionalmente en blanco.
+Autenticación y cuentas (CP-01–CP-06)
+CP-01 | Registro con datos válidos
+Módulo / requisito
+ | Autenticación · RF-01
+ | 
+Prioridad / técnica
+ | Alta · Funcional positiva
+ | 
+Precondiciones
+ | Usuario invitado; formulario de registro habilitado.
+ | 
+Datos de entrada
+ | Nombre sintético, correo único estudiante.prueba@example.com, contraseña conforme a la política vigente.
+ | 
+Pasos de ejecución
+ | 1. Abrir la pantalla de registro.2. Completar todos los campos obligatorios con valores válidos.3. Aceptar condiciones únicamente si el sistema lo solicita.4. Enviar el formulario y revisar la respuesta.
+ | 
+Resultado esperado
+ | Se crea una cuenta de prueba válida y aparece la confirmación o redirección prevista; los datos se almacenan sin duplicados.
+ | 
+Criterio de aceptación
+ | Registro persistente con validación y respuesta conforme a la especificación.
+ | 
+Registro posterior
+ | Estado: No ejecutado   |   Resultado real: ______________________________Evidencia (archivo/captura): __________________________________________
+ | 
+
+
+CP-02 | Registro con campos obligatorios vacíos
+Módulo / requisito
+ | Autenticación  ·  RF-01
+ | 
+Prioridad / técnica
+ | Alta  ·  Partición de equivalencia
+ | 
+Precondiciones
+ | Usuario invitado; registro disponible.
+ | 
+Datos de entrada
+ | Enviar nombre/correo/contraseña vacíos, según campos obligatorios reales.
+ | 
+Pasos de ejecución
+ | 1. Abrir el registro.2. Dejar vacíos los campos definidos como obligatorios.3. Enviar el formulario.4. Revisar mensajes y comprobar que no se creó la cuenta.
+ | 
+Resultado esperado
+ | La aplicación bloquea el envío o devuelve errores específicos, sin registrar una cuenta incompleta.
+ | 
+Criterio de aceptación
+ | Ninguna cuenta inválida se guarda.
+ | 
+Registro posterior
+ | Estado: No ejecutado   |   Resultado real: ______________________________Evidencia (archivo/captura): __________________________________________
+ | 
+
+
+CP-03 | Registro con correo duplicado
+Módulo / requisito
+ | Autenticación  ·  RF-01
+ | 
+Prioridad / técnica
+ | Alta  ·  Funcional negativa
+ | 
+Precondiciones
+ | Existe una cuenta sintética con el correo de prueba.
+ | 
+Datos de entrada
+ | Correo ya registrado; otros campos válidos.
+ | 
+Pasos de ejecución
+ | 1. Abrir registro en sesión de invitado.2. Completar datos usando el correo previamente registrado.3. Enviar solicitud.4. Consultar que siga existiendo una sola cuenta con ese correo.
+ | 
+Resultado esperado
+ | La aplicación informa conflicto de unicidad sin crear una segunda cuenta.
+ | 
+Criterio de aceptación
+ | Unicidad del correo mantenida; mensaje no revela datos privados.
+ | 
+Registro posterior
+ | Estado: No ejecutado   |   Resultado real: ______________________________Evidencia (archivo/captura): __________________________________________
+ | 
+
+
+CP-04 | Inicio de sesión con credenciales válidas
+Módulo / requisito
+ | Autenticación  ·  RF-01
+ | 
+Prioridad / técnica
+ | Alta  ·  Transición de estados
+ | 
+Precondiciones
+ | Cuenta activa de estudiante; sesión cerrada.
+ | 
+Datos de entrada
+ | estudiante.prueba@example.com y contraseña válida; rol estudiante cuando aplique.
+ | 
+ Pasos de ejecución
+ | 1. Abrir /login mediante HTTPS en pruebas.2. Introducir usuario y contraseña válidos.3. Seleccionar el tipo de acceso si se solicita.4. Enviar e inspeccionar destino y sesión.
+ | 
+Resultado esperado
+ | El usuario se autentica, obtiene sesión válida y accede al dashboard de su rol.
+ | 
+Criterio de aceptación
+ | Acceso a recursos propios sin errores ni exposición de credenciales.
+ | 
+Registro posterior
+ | Estado: No ejecutado   |   Resultado real: ______________________________Evidencia (archivo/captura): __________________________________________
+ | 
+
+
+CP-05 |  Inicio de sesión con contraseña incorrecta
+Módulo / requisito
+ | Autenticación  ·  RF-01
+ | 
+Prioridad / técnica
+ | Alta  ·  Funcional negativa
+ | 
+Precondiciones
+ | Cuenta sintética existente; sesión cerrada.
+ | 
+Datos de entrada
+ | Correo registrado, contraseña errónea.
+ | 
+Pasos de ejecución
+ | 1. Abrir /login.2. Introducir correo existente y contraseña incorrecta.3. Enviar.4. Intentar abrir una ruta protegida.
+ | 
+Resultado esperado
+ | Se rechaza la autenticación, se muestra error apropiado y las rutas protegidas continúan inaccesibles.
+ | 
+Criterio de aceptación
+ | No se crea sesión autenticada.
+ | 
+Registro posterior
+ | Estado: No ejecutado   |   Resultado real: ______________________________Evidencia (archivo/captura): __________________________________________
+ | 
+
+
+CP-06  |  Cierre de sesión e invalidación
+Módulo / requisito
+ | Autenticación  ·  RF-01
+ | 
+Prioridad / técnica
+ | Alta  ·  Transición de estados
+ | 
+Precondiciones
+ | Usuario autenticado.
+ | 
+Datos de entrada
+ | Sesión de prueba válida.
+ | 
+Pasos de ejecución
+ | 1. Acceder al dashboard.2. Seleccionar Cerrar sesión.3. Intentar volver mediante URL a /dashboard.4. Comprobar el resultado sin credenciales.
+ | 
+Resultado esperado
+ | La sesión queda invalidada; se solicita autenticación para recursos protegidos.
+ | 
+Criterio de aceptación
+ | No se recupera información protegida mediante acceso directo.
+ | 
+Registro posterior
+ | Estado: No ejecutado   |   Resultado real: ______________________________Evidencia (archivo/captura): __________________________________________
+ | 
+
+
+Registro emocional (CP-07–CP-11)
+CP-07  |  Registro de emoción válida
+Módulo / requisito
+ | Registro emocional ·  RF-02
+ | 
+Prioridad / técnica
+ | Alta ·  Funcional / integración
+ | 
+Precondiciones
+ | Estudiante autenticado; almacenamiento de prueba disponible.
+ | 
+Datos de entrada
+ | Emoción Felicidad; intensidad 75%; contexto académico; descripción sintética.
+ | 
+Pasos de ejecución
+ | 1. Abrir Registrar cómo me siento.2. Seleccionar emoción disponible.3. Indicar intensidad y contexto válidos.4. Guardar y abrir historial.
+ | 
+Resultado esperado
+ | El registro se persiste asociado al estudiante y muestra los valores correctos al consultarlo.
+ | 
+Criterio de aceptación
+ | Persistencia y propiedad del registro comprobadas.
+ | 
+Registro posterior
+ | Estado: No ejecutado   |   Resultado real: ______________________________Evidencia (archivo/captura): __________________________________________
+ | 
+
+
+CP-08  |  Intensidad emocional mínima
+Módulo / requisito
+ | Registro emocional  ·  RF-02
+ | 
+Prioridad / técnica
+ | Alta  ·  Valor límite
+ | 
+Precondiciones
+ | Usuario autenticado; rango de intensidad verificado con requisitos.
+ | 
+Datos de entrada
+ | Mínimo permitido (0% si el rango real es 0–100).
+ | 
+Pasos de ejecución
+ | 1. Abrir formulario de registro.2. Seleccionar una emoción permitida.3. Establecer intensidad en el límite inferior.4. Completar campos y guardar.
+ | 
+Resultado esperado
+ | El sistema acepta el valor inferior permitido y lo conserva sin alteración inesperada.
+ | 
+Criterio de aceptación
+ | Valor mínimo válido registrado correctamente.
+ | 
+Registro posterior
+ | Estado: No ejecutado   |   Resultado real: ______________________________Evidencia (archivo/captura): __________________________________________
+ | 
+
+
+CP-09  |  Intensidad emocional máxima
+Módulo / requisito
+ | Registro emocional  ·  RF-02
+ | 
+Prioridad / técnica
+ | Alta  ·  Valor límite
+ | 
+Precondiciones
+ | Usuario autenticado; rango documentado.
+ | 
+Datos de entrada
+ | Máximo permitido (100% si el rango real es 0–100).
+ | 
+Pasos de ejecución
+ | 1. Abrir formulario de registro.2. Seleccionar emoción disponible.3. Definir intensidad en el máximo permitido.4. Guardar y consultar registro.
+ | 
+Resultado esperado
+ | Se acepta el límite superior y se representa con precisión.
+ | 
+Criterio de aceptación
+ | Valor máximo válido almacenado y presentado correctamente.
+ | 
+Registro posterior
+ | Estado: No ejecutado   |   Resultado real: ______________________________Evidencia (archivo/captura): __________________________________________
+ | 
+
+
+CP-10  |  Intensidad fuera de rango
+Módulo / requisito
+ | Registro emocional  ·  RF-02
+ | 
+Prioridad / técnica
+ | Alta  ·  Valores límite / negativa
+ | 
+Precondiciones
+ | Entorno de prueba aislado; usuario autenticado.
+ | 
+Datos de entrada
+ | -1 y 101 suponiendo escala 0–100; solicitudes controladas.
+ | 
+Pasos de ejecución
+ | 1. Preparar una solicitud con valor bajo el mínimo.2. Enviar y registrar respuesta.3. Repetir con valor superior al máximo.4. Comprobar ausencia de registros inválidos.
+ | 
+Resultado esperado
+ | La validación de servidor rechaza los valores, aunque el control de interfaz no permita introducirlos.
+ | 
+Criterio de aceptación
+ | No existen intensidades fuera de rango en la base de prueba.
+ | 
+Registro posterior
+ | Estado: No ejecutado   |   Resultado real: ______________________________Evidencia (archivo/captura): __________________________________________
+ | 
+
+
+CP-11  |  Formulario emocional incompleto
+Módulo / requisito
+ | Registro emocional  ·  RF-02
+ | 
+Prioridad / técnica
+ | Alta  ·  Partición de equivalencia
+ | 
+Precondiciones
+ | Estudiante autenticado; reglas obligatorias identificadas.
+ | 
+Datos de entrada
+ | Omitir una emoción, intensidad o campo requerido según especificación.
+ | 
+Pasos de ejecución
+ | 1. Abrir registro emocional.2. Omitir un campo obligatorio real.3. Intentar guardar.4. Revisar errores y persistencia.
+ | 
+Resultado esperado
+ | El sistema identifica datos obligatorios faltantes e impide guardar un registro inválido.
+ | 
+Criterio de aceptación
+ | Validación consistente en cliente y servidor.
+ | 
+Registro posterior
+ | Estado: No ejecutado   |   Resultado real: ______________________________Evidencia (archivo/captura): __________________________________________
+ | 
+
+
+Historial (CP-12–CP-13)
+CP-12  |  Consulta del historial emocional
+Módulo / requisito
+ | Historial  ·  RF-03
+ | 
+Prioridad / técnica
+ | Alta  ·  Funcional / integración
+ | 
+Precondiciones
+ | Estudiante tiene tres registros sintéticos en distintas fechas.
+ | 
+Datos de entrada
+ | Tres entradas conocidas; usuario autenticado.
+ | 
+Pasos de ejecución
+ | 1. Abrir Historial.2. Revisar los registros listados.3. Confirmar fecha, emoción e intensidad.4. Comparar con datos preparados.
+ | 
+Resultado esperado
+ | Se muestran los registros propios con valores y orden conforme al requisito.
+ | 
+Criterio de aceptación
+ | Datos mostrados coinciden con origen de prueba.
+ | 
+Registro posterior
+ | Estado: No ejecutado   |   Resultado real: ______________________________Evidencia (archivo/captura): __________________________________________
+ | 
+
+
+CP-13  |  Historial sin registros
+Módulo / requisito
+ | Historial  ·  RF-03
+ | 
+Prioridad / técnica
+ | Media  ·  Estado vacío
+ | 
+Precondiciones
+ | Estudiante sin registros emocionales.
+ | 
+Datos de entrada
+ | Cuenta nueva de prueba sin historial.
+ | 
+Pasos de ejecución
+ | 1. Iniciar sesión con cuenta sin registros.2. Entrar a Historial.3. Observar estado vacío y opciones disponibles.
+ | 
+Resultado esperado
+ | Aparece mensaje adecuado de ausencia de datos, sin excepción ni estadísticas engañosas.
+ | 
+Criterio de aceptación
+ | Página estable y estado vacío comprensible.
+ | 
+Registro posterior
+ | Estado: No ejecutado   |   Resultado real: ______________________________Evidencia (archivo/captura): __________________________________________
+ | 
+
+
+Evaluaciones y actividades (CP-14–CP-18)
+CP-14  |  Acceso al cuestionario SISCO
+Módulo / requisito
+ | Evaluaciones  ·  RF-04
+ | 
+Prioridad / técnica
+ | Media  ·  Funcional positiva
+ | 
+Precondiciones
+ | Usuario habilitado para evaluación; cuestionario implementado.
+ | 
+Datos de entrada
+ | Cuenta estudiante y cuestionario vigente.
+ | 
+Pasos de ejecución
+ | 1. Acceder desde el menú Evaluación SISCO.2. Comprobar que se carguen instrucciones y preguntas.3. Verificar disposición y campos habilitados.
+ | 
+Resultado esperado
+ | La vista carga el cuestionario correspondiente sin errores.
+ | 
+Criterio de aceptación
+ | Contenido disponible conforme al requisito aprobado.
+ | 
+Registro posterior
+ | Estado: No ejecutado   |   Resultado real: ______________________________Evidencia (archivo/captura): __________________________________________
+ | 
+
+
+CP-15  |  Cuestionario con respuestas faltantes
+Módulo / requisito
+ | Evaluaciones  ·  RF-04
+ | 
+Prioridad / técnica
+ | Alta  ·  Funcional negativa
+ | 
+Precondiciones
+ | Cuestionario con campos obligatorios confirmados.
+ | 
+Datos de entrada
+ | Una o varias preguntas requeridas sin respuesta.
+ | 
+Pasos de ejecución
+ | 1. Abrir cuestionario.2. Completar solo parte de las preguntas.3. Intentar enviar.4. Comprobar mensajes y estado de guardado.
+ | 
+Resultado esperado
+ | Se aplica la política especificada para cuestionarios incompletos; no se registra una evaluación inválida.
+ | 
+Criterio de aceptación
+ | Validación y persistencia acordes al diseño aprobado.
+ | 
+Registro posterior
+ | Estado: No ejecutado   |   Resultado real: ______________________________Evidencia (archivo/captura): __________________________________________
+ | 
+
+
+CP-16  |  Envío de evaluación completa
+Módulo / requisito
+ | Evaluaciones  ·  RF-04
+ | 
+Prioridad / técnica
+ | Alta  ·  Funcional / integración
+ | 
+Precondiciones
+ | Cuestionario SISCO configurado y cuenta habilitada.
+ | 
+Datos de entrada
+ | Respuestas sintéticas para todos los ítems requeridos.
+ | 
+Pasos de ejecución
+ | 1. Acceder al cuestionario.2. Completar respuestas válidas.3. Enviar.4. Verificar confirmación y consulta posterior si existe.
+ | 
+Resultado esperado
+ | Se reciben y procesan las respuestas y se almacena el resultado previsto, sin atribuir diagnósticos automáticos no especificados.
+ | 
+Criterio de aceptación
+ | Respuestas persistentes y cálculo según reglas documentadas.
+ | 
+Registro posterior
+ | Estado: No ejecutado   |   Resultado real: ______________________________Evidencia (archivo/captura): __________________________________________
+ | 
+
+
+CP-17  |  Ingreso a minijuego interactivo
+Módulo / requisito
+ | Actividades  ·  RF-05
+ | 
+Prioridad / técnica
+ | Media  ·  Funcional / UI
+ | 
+Precondiciones
+ | Módulo de actividades implementado y accesible.
+ | 
+Datos de entrada
+ | Estudiante autenticado; actividad publicada.
+ | 
+Pasos de ejecución
+ | 1. Abrir Actividades.2. Seleccionar minijuego.3. Comprobar carga, instrucciones y controles.4. Iniciar interacción básica.
+ | 
+Resultado esperado
+ | La actividad puede iniciarse y responde a las entradas según su diseño.
+ | 
+Criterio de aceptación
+ | Carga sin errores críticos y controles operativos.
+ | 
+Registro posterior
+ | Estado: No ejecutado   |   Resultado real: ______________________________Evidencia (archivo/captura): __________________________________________
+ | 
+
+
+CP-18  |  Interrupción de actividad
+Módulo / requisito
+ | Actividades  ·  RF-05
+ | 
+Prioridad / técnica
+ | Media  ·  Transición de estados
+ | 
+Precondiciones
+ | Minijuego activo; comportamiento de guardado definido.
+ | 
+Datos de entrada
+ | Actividad sintética iniciada.
+ | 
+Pasos de ejecución
+ | 1. Iniciar un minijuego.2. Interrumpir mediante navegación o recarga.3. Volver a la actividad.4. Comparar estado con el comportamiento documentado.
+ | 
+Resultado esperado
+ | El progreso se conserva o descarta exactamente como establece el requisito; no quedan estados corruptos.
+ | 
+Criterio de aceptación
+ | Estado final consistente y documentado.
+ | 
+Registro posterior
+ | Estado: No ejecutado   |   Resultado real: ______________________________Evidencia (archivo/captura): __________________________________________
+ | 
+
+
+Privacidad, roles y calidad (CP-19–CP-30)
+CP-19  |  Estudiante intenta ver registros ajenos
+Módulo / requisito
+ | Privacidad  ·  RF-06
+ | 
+Prioridad / técnica
+ | Alta  ·  Seguridad / autorización
+ | 
+Precondiciones
+ | Dos estudiantes sintéticos con registros diferentes.
+ | 
+Datos de entrada
+ | Cuenta A; recurso perteneciente a cuenta B.
+ | 
+Pasos de ejecución
+ | 1. Iniciar sesión como estudiante A.2. Intentar consultar recurso de B con identificador conocido de prueba.3. Observar código de respuesta.4. Comprobar que no se envía información privada.
+ | 
+Resultado esperado
+ | El servidor rechaza la solicitud (403/404 según política); no revela registros de B.
+ | 
+Criterio de aceptación
+ | Aislamiento estricto entre cuentas.
+ | 
+Registro posterior
+ | Estado: No ejecutado   |   Resultado real: ______________________________Evidencia (archivo/captura): __________________________________________
+ | 
+
+
+CP-20  |  Profesional autorizado consulta datos compartidos
+Módulo / requisito
+ | Privacidad  ·  RF-06
+ | 
+Prioridad / técnica
+ | Alta  ·  Control de acceso
+ | 
+Precondiciones
+ | Profesional y estudiante de prueba; permiso vigente de compartir.
+ | 
+Datos de entrada
+ | Cuenta profesional habilitada y registros expresamente compartidos.
+ | 
+Pasos de ejecución
+ | 1. Configurar permiso de prueba mediante interfaz válida.2. Iniciar sesión como profesional.3. Abrir datos compartidos del estudiante.4. Verificar alcance exacto de información.
+ | 
+Resultado esperado
+ | El profesional consulta únicamente información autorizada y correspondiente al estudiante.
+ | 
+Criterio de aceptación
+ | Se respeta el alcance del consentimiento.
+ | 
+Registro posterior
+ | Estado: No ejecutado   |   Resultado real: ______________________________Evidencia (archivo/captura): __________________________________________
+ | 
+
+
+CP-21  |  Profesional sin autorización consulta registros
+Módulo / requisito
+ | Privacidad  ·  RF-06
+ | 
+Prioridad / técnica
+ | Alta  ·  Seguridad negativa
+ | 
+Precondiciones
+ | Profesional activo sin permiso del estudiante sintético.
+ | 
+Datos de entrada
+ | Solicitudes a recursos no compartidos.
+ | 
+Pasos de ejecución
+ | 1. Iniciar sesión como profesional sin permiso.2. Intentar consultar registros mediante interfaz o URL.3. Comprobar respuesta y ausencia de datos.
+ | 
+Resultado esperado
+ | Se bloquea la consulta y no se filtra información emocional.
+ | 
+Criterio de aceptación
+ | Acceso rechazado por servidor.
+ | 
+Registro posterior
+ | Estado: No ejecutado   |   Resultado real: ______________________________Evidencia (archivo/captura): __________________________________________
+ | 
+
+
+CP-22  |  Revocación del permiso para compartir
+Módulo / requisito
+ | Privacidad  ·  RF-06
+ | 
+Prioridad / técnica
+ | Alta  ·  Transición de estados
+ | 
+Precondiciones
+ | Consentimiento previamente otorgado y acceso probado.
+ | 
+Datos de entrada
+ | Estudiante y profesional sintéticos.
+ | 
+Pasos de ejecución
+ | 1. Otorgar permiso de prueba y confirmar acceso.2. Revocarlo desde las opciones previstas.3. Intentar consultar nuevamente como profesional.
+ | 
+Resultado esperado
+ | Se retira el acceso según la política establecida y no se ven los datos revocados.
+ | 
+Criterio de aceptación
+ | Revocación efectiva en futuras solicitudes.
+ | 
+Registro posterior
+ | Estado: No ejecutado   |   Resultado real: ______________________________Evidencia (archivo/captura): __________________________________________
+ | 
+
+
+CP-23  |  Rol no autorizado intenta administrar
+Módulo / requisito
+ | Roles y permisos  ·  RF-07
+ | 
+Prioridad / técnica
+ | Alta  ·  Autorización negativa
+ | 
+Precondiciones
+ | Existen perfiles estudiante y administrador.
+ | 
+Datos de entrada
+ | Cuenta estudiante; ruta de función administrativa de prueba.
+ | 
+Pasos de ejecución
+ | 1. Iniciar sesión como estudiante.2. Intentar ingresar a módulo reservado a administrador.3. Comprobar código HTTP y ausencia de acceso.
+ | 
+Resultado esperado
+ | Se deniega la acción, incluidos endpoints directos y no solo menús ocultos.
+ | 
+Criterio de aceptación
+ | Protección de permisos del lado servidor.
+ | 
+Registro posterior
+ | Estado: No ejecutado   |   Resultado real: ______________________________Evidencia (archivo/captura): __________________________________________
+ | 
+
+
+CP-24  |  Ruta protegida sin autenticación
+Módulo / requisito
+ | Roles y permisos  ·  RF-07
+ | 
+Prioridad / técnica
+ | Alta  ·  Seguridad / estados
+ | 
+Precondiciones
+ | Navegador sin sesión activa.
+ | 
+Datos de entrada
+ | GET /dashboard y otras rutas protegidas identificadas.
+ | 
+Pasos de ejecución
+ | 1. Cerrar sesión y limpiar contexto de prueba.2. Abrir directamente /dashboard.3. Registrar respuesta y destino.
+ | 
+Resultado esperado
+ | Se redirige a login o devuelve rechazo autorizado conforme al middleware.
+ | 
+Criterio de aceptación
+ | Información protegida inaccesible para invitado.
+ | 
+Registro posterior
+ | Estado: No ejecutado   |   Resultado real: ______________________________Evidencia (archivo/captura): __________________________________________
+ | 
+
+
+CP-25  |  Formulario de acceso exclusivamente HTTPS
+Módulo / requisito
+ | Seguridad y calidad  ·  RNF-01
+ | 
+Prioridad / técnica
+ | Alta  ·  Seguridad / integración
+ | 
+Precondiciones
+ | Entorno HTTPS; reverse proxy configurado; cuenta sintética.
+ | 
+Datos de entrada
+ | GET /login; POST con contraseña de prueba inválida.
+ | 
+Pasos de ejecución
+ | 1. Abrir /login por HTTPS.2. Inspeccionar atributo action del formulario.3. Enviar datos sintéticos mediante DevTools.4. Verificar esquema de solicitud y redirecciones.
+ | 
+Resultado esperado
+ | Todas las solicitudes que transportan credenciales usan HTTPS; no aparece aviso de envío inseguro.
+ | 
+Criterio de aceptación
+ | Sin envío HTTP ni advertencia del navegador.
+ | 
+Registro posterior
+ | Estado: No ejecutado   |   Resultado real: ______________________________Evidencia (archivo/captura): __________________________________________
+ | 
+
+
+CP-26  |  Protección CSRF de formulario
+Módulo / requisito
+ | Seguridad y calidad  ·  RNF-01
+ | 
+Prioridad / técnica
+ | Alta  ·  Seguridad negativa
+ | 
+Precondiciones
+ | Entorno de integración que mantenga activo middleware CSRF.
+ | 
+Datos de entrada
+ | POST sin token o con token inválido; usuario de prueba.
+ | 
+Pasos de ejecución
+ | 1. Preparar solicitud controlada sin token válido.2. Enviar al endpoint protegido.3. Observar código HTTP y persistencia.
+ | 
+Resultado esperado
+ | La solicitud se rechaza (p. ej. 419 según configuración), sin escritura de datos.
+ | 
+Criterio de aceptación
+ | Protección CSRF activa y eficaz.
+ | 
+Registro posterior
+ | Estado: No ejecutado   |   Resultado real: ______________________________Evidencia (archivo/captura): __________________________________________
+ | 
+
+
+CP-27  |  Límite de intentos de autenticación
+Módulo / requisito
+ | Seguridad y calidad  ·  RNF-02
+ | 
+Prioridad / técnica
+ | Alta  ·  Seguridad / carga controlada
+ | 
+Precondiciones
+ | Entorno aislado; política throttle documentada.
+ | 
+Datos de entrada
+ | Secuencia de intentos fallidos con cuenta sintética.
+ | 
+Pasos de ejecución
+ | 1. Consultar umbral y periodo configurados.2. Simular intentos fallidos hasta el límite en pruebas.3. Ejecutar intento adicional.4. Inspeccionar respuesta y recuperación al expirar ventana.
+ | 
+Resultado esperado
+ | Se aplica el límite previsto sin bloquear indebidamente otros usuarios según política por IP/identidad.
+ | 
+Criterio de aceptación
+ | Limitación y liberación consistentes con configuración real.
+ | 
+Registro posterior
+ | Estado: No ejecutado   |   Resultado real: ______________________________Evidencia (archivo/captura): __________________________________________
+ | 
+
+
+CP-28  |  Presentación responsive en móvil
+Módulo / requisito
+ | Seguridad y calidad  ·  RNF-03
+ | 
+Prioridad / técnica
+ | Media  ·  Compatibilidad / UI
+ | 
+Precondiciones
+ | Vista de login y dashboard habilitadas; DevTools móvil.
+ | 
+Datos de entrada
+ | Anchuras de referencia 360, 390, 768 y 1024 píxeles.
+ | 
+Pasos de ejecución
+ | 1. Abrir vistas definidas.2. Simular tamaños de viewport.3. Revisar barra lateral, formularios y controles.4. Verificar desbordamientos y navegación.
+ | 
+Resultado esperado
+ | Los controles se mantienen accesibles y el diseño no presenta recortes críticos.
+ | 
+Criterio de aceptación
+ | Usabilidad aceptable en tamaños evaluados.
+ | 
+Registro posterior
+ | Estado: No ejecutado   |   Resultado real: ______________________________Evidencia (archivo/captura): __________________________________________
+ | 
+
+
+CP-29  |  Navegación con teclado
+Módulo / requisito
+ | Seguridad y calidad  ·  RNF-04
+ | 
+Prioridad / técnica
+ | Media  ·  Accesibilidad
+ | 
+Precondiciones
+ | Aplicación accesible desde navegador de escritorio.
+ | 
+Datos de entrada
+ | Teclas Tab, Shift+Tab, Enter, Escape.
+ | 
+Pasos de ejecución
+ | 1. Abrir login y dashboard con cuenta sintética.2. Navegar solo con teclado.3. Revisar orden y visibilidad del foco.4. Accionar y cerrar menús o diálogos.
+ | 
+Resultado esperado
+ | Todos los controles clave son alcanzables, visibles y utilizables mediante teclado.
+ | 
+Criterio de aceptación
+ | Orden lógico y foco perceptible.
+ | 
+Registro posterior
+ | Estado: No ejecutado   |   Resultado real: ______________________________Evidencia (archivo/captura): __________________________________________
+ | 
+
+
+CP-30  |  Respuesta bajo carga controlada
+Módulo / requisito
+ | Seguridad y calidad  ·  RNF-05
+ | 
+Prioridad / técnica
+ | Media  ·  Rendimiento
+ | 
+Precondiciones
+ | Ambiente aislado; métricas y umbral definidos previamente.
+ | 
+Datos de entrada
+ | Concurrencia controlada y datos sintéticos; no usar producción.
+ | 
+Pasos de ejecución
+ | 1. Definir carga y límite de respuesta con responsable.2. Ejecutar solicitudes a rutas no destructivas.3. Registrar latencia, errores y recursos.4. Comparar con umbral aprobado.
+ | 
+Resultado esperado
+ | Los tiempos y la tasa de error cumplen los criterios medibles acordados, sin agotar servicios externos.
+ | 
+Criterio de aceptación
+ | Métricas bajo umbral formal de aceptación.
+ | 
+Registro posterior
+ | Estado: No ejecutado   |   Resultado real: ______________________________Evidencia (archivo/captura): __________________________________________
+ | 
+
+
+Matriz de trazabilidad de requisitos
+Los identificadores de requisitos son provisionales. Deben reemplazarse por los de la especificación oficial antes de cerrar la versión entregable.
+ID
+ | Requisito propuesto
+ | Casos
+ | Verificación pendiente
+ | 
+RF-01
+ | Gestión de cuentas y autenticación
+ | CP-01 a CP-06
+ | Confirmar política de registro y roles
+ | 
+RF-02
+ | Registro de emociones e intensidad
+ | CP-07 a CP-11
+ | Confirmar campos y escala
+ | 
+RF-03
+ | Consulta de historial
+ | CP-12 y CP-13
+ | Confirmar orden y filtros
+ | 
+RF-04
+ | Cuestionario/evaluación SISCO
+ | CP-14 a CP-16
+ | Confirmar obligatoriedad y procesamiento
+ | 
+RF-05
+ | Actividades interactivas
+ | CP-17 y CP-18
+ | Confirmar manejo de progreso
+ | 
+RF-06
+ | Datos compartidos y consentimiento
+ | CP-19 a CP-22
+ | Confirmar políticas de revocación
+ | 
+RF-07
+ | Restricciones de acceso por rol
+ | CP-23 y CP-24
+ | Confirmar rutas administrativas
+ | 
+RNF-01
+ | Protección de formularios y solicitudes
+ | CP-25 y CP-26
+ | HTTPS y CSRF
+ | 
+RNF-02
+ | Control de intentos de login
+ | CP-27
+ | Verificar umbral de throttling
+ | 
+RNF-03
+ | Adaptabilidad de la interfaz
+ | CP-28
+ | Puntos de ruptura reales
+ | 
+RNF-04
+ | Accesibilidad de la navegación
+ | CP-29
+ | Teclado y foco visible
+ | 
+RNF-05
+ | Desempeño bajo carga
+ | CP-30
+ | Definir umbrales de aceptación
+ | 
+
+
+Criterios de entrada y salida
+Criterios de entrada
+Versión identificada y entorno de pruebas operativo.
+Catálogo de requisitos revisado y casos aplicables aprobados.
+Cuentas y registros sintéticos preparados para cada rol.
+Condiciones de seguridad y resguardo de evidencia establecidas.
+Criterios de salida
+Casos aplicables ejecutados o clasificados como no aplicables con justificación.
+No existen defectos críticos abiertos en autenticación, privacidad o integridad.
+Los defectos encontrados se registran y las correcciones cuentan con pruebas de regresión.
+Se consolida un reporte final con evidencias y resultados reales.
+
+
+Formato de registro de ejecución
+La siguiente tabla se utilizará al realizar pruebas. No se reportan éxitos o fallos antes de obtener evidencia observacional.
+Caso
+ | Estado
+ | Resultado real / defecto
+ | Evidencia
+ | Fecha
+ | 
+CP-01
+ | No ejecutado
+ | —
+ | —
+ | —
+ | 
+CP-02
+ | No ejecutado
+ | —
+ | —
+ | —
+ | 
+CP-03
+ | No ejecutado
+ | —
+ | —
+ | —
+ | 
+CP-04
+ | No ejecutado
+ | —
+ | —
+ | —
+ | 
+CP-05
+ | No ejecutado
+ | —
+ | —
+ | —
+ | 
+CP-06
+ | No ejecutado
+ | —
+ | —
+ | —
+ | 
+CP-07
+ | No ejecutado
+ | —
+ | —
+ | —
+ | 
+CP-08
+ | No ejecutado
+ | —
+ | —
+ | —
+ | 
+CP-09
+ | No ejecutado
+ | —
+ | —
+ | —
+ | 
+CP-10
+ | No ejecutado
+ | —
+ | —
+ | —
+ | 
+CP-11
+ | No ejecutado
+ | —
+ | —
+ | —
+ | 
+CP-12
+ | No ejecutado
+ | —
+ | —
+ | —
+ | 
+CP-13
+ | No ejecutado
+ | —
+ | —
+ | —
+ | 
+CP-14
+ | No ejecutado
+ | —
+ | —
+ | —
+ | 
+CP-15
+ | No ejecutado
+ | —
+ | —
+ | —
+ | 
+CP-16
+ | No ejecutado
+ | —
+ | —
+ | —
+ | 
+CP-17
+ | No ejecutado
+ | —
+ | —
+ | —
+ | 
+CP-18
+ | No ejecutado
+ | —
+ | —
+ | —
+ | 
+CP-19
+ | No ejecutado
+ | —
+ | —
+ | —
+ | 
+CP-20
+ | No ejecutado
+ | —
+ | —
+ | —
+ | 
+CP-21
+ | No ejecutado
+ | —
+ | —
+ | —
+ | 
+CP-22
+ | No ejecutado
+ | —
+ | —
+ | —
+ | 
+CP-23
+ | No ejecutado
+ | —
+ | —
+ | —
+ | 
+CP-24
+ | No ejecutado
+ | —
+ | —
+ | —
+ | 
+CP-25
+ | No ejecutado
+ | —
+ | —
+ | —
+ | 
+CP-26
+ | No ejecutado
+ | —
+ | —
+ | —
+ | 
+CP-27
+ | No ejecutado
+ | —
+ | —
+ | —
+ | 
+CP-28
+ | No ejecutado
+ | —
+ | —
+ | —
+ | 
+CP-29
+ | No ejecutado
+ | —
+ | —
+ | —
+ | 
+CP-30
+ | No ejecutado
+ | —
+ | —
+ | —
+ | 
+
+
+Registro y espacios para evidencias
+Cada evidencia debe asociarse al ID del caso, fecha, entorno y resultado. Capturar únicamente información sintética y ocultar correos personales, contraseñas, cookies y datos emocionales reales.
+Elemento
+ | Dato por completar
+ | 
+ID de evidencia
+ | EV-____  ·  Relacionada con CP-____
+ | 
+Responsable / fecha
+ | _______________________________________
+ | 
+Entorno y versión
+ | _______________________________________
+ | 
+Estado observado
+ | Aprobado / Fallido / Bloqueado
+ | 
+Archivo adjunto
+ | _______________________________________
+ | 
+Observaciones
+ | _______________________________________
+ | 
+
+
+ESPACIO PARA EVIDENCIA VISUAL 1
+Inserta aquí una captura de pantalla o evidencia técnica
+ | 
+Caso asociado: CP-____     Archivo: _________________________    Fecha: ______________
+
+
+ESPACIO PARA EVIDENCIA VISUAL 2
+Inserta aquí una captura de pantalla o evidencia técnica
+ | 
+Caso asociado: CP-____     Archivo: _________________________    Fecha:______________
+
+Conclusión
+El diseño de casos de prueba de S-Emotion reúne 30 escenarios destinados a verificar el comportamiento funcional y no funcional de la plataforma. Cada ficha describe las condiciones, entradas, pasos y criterios necesarios para ejecutar las pruebas de forma reproducible y analizar sus resultados con objetividad.
+La matriz de trazabilidad facilita comprobar qué requisitos se cubren y detectar necesidades de validación adicional. Los campos de resultado y evidencia permanecen pendientes deliberadamente: solo se completarán cuando se ejecuten las pruebas sobre una versión identificada del sistema.
+La calidad del entregable dependerá de contrastar cada requisito provisional con la documentación final, ejecutar las pruebas en un entorno controlado y conservar evidencia verificable sin exponer información personal.
+

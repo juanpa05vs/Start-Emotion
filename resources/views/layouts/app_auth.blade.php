@@ -4,8 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>@yield('title', 'S-Emotion | Acceso')</title>
-    <meta name="description" content="@yield('description', 'Accede a S-Emotion o crea tu cuenta para registrar cómo te sientes y decidir qué compartes y con quién.')">
+    <title>@yield('title', 'Start-Emotion | Acceso')</title>
+    <meta name="description" content="@yield('description', 'Accede a Start-Emotion o crea tu cuenta para registrar cómo te sientes y decidir qué compartes y con quién.')">
 
     {{-- Las mismas tres fuentes que el panel principal. Antes este layout
          cargaba solo Orbitron y además forzaba `body { font-family: Orbitron }`,
@@ -47,9 +47,7 @@
          dependa de ella ni la empuje hacia abajo al crecer. --}}
     <header class="relative z-10 flex items-center justify-between px-6 py-5 sm:px-10">
         <a href="{{ route('welcome') }}" class="flex items-center gap-3 group">
-            <span class="font-orbitron text-lg font-black tracking-tighter adaptive-title">
-                S-<span class="text-accent-text">EMOTION</span>
-            </span>
+            <x-brand-logo variant="auth" />
             <span class="hidden sm:inline text-[10px] uppercase tracking-[0.3em] text-gray-500 font-bold">
                 Acceso
             </span>
@@ -86,3 +84,6 @@
     @stack('scripts')
 </body>
 </html>
+
+
+

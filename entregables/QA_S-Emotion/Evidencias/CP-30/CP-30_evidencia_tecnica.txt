@@ -1,0 +1,18 @@
+CP-30 · Tiempo de respuesta (latencia) de peticiones no destructivas
+Entorno aislado local (http://127.0.0.1:8123, PHP 8.4.26, SQLite). Medición con
+performance.now() sobre peticiones reales (cache desactivada).
+
+Secuencial (10 peticiones por URL), en milisegundos:
+  GET /            min 26  avg 30  max 48  p95 48   (todas 200)
+  GET /login       min 26  avg 28  max 30  p95 30   (todas 200)
+  GET /privacidad  min 27  avg 31  max 39  p95 39   (todas 200)
+
+Concurrente (30 peticiones simultáneas alternando / y /login):
+  tiempo total 695 ms  (~23 ms por petición)  códigos: 30× 200, 0 errores
+
+Limitación declarada: el catálogo NO define un umbral numérico objetivo de
+latencia. A título de criterio pragmático se toma "bajo umbral" como
+< 1000 ms por petición; los valores medidos (26-48 ms; ~23 ms en concurrencia)
+quedan muy por debajo y sin errores ni timeouts.
+
+Conclusión: APROBADO (con la limitación de que no existe umbral formal definido).

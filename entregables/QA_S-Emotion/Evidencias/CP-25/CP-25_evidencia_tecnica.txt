@@ -1,0 +1,20 @@
+CP-25 · Envío del formulario bajo HTTPS / proxy inverso
+LIMITACIÓN: el entorno de QA es local (http://127.0.0.1:8123) y NO dispone de
+TLS real ni de certificado. No es posible validar un certificado real. Se
+verifica la generación de URLs de la aplicación ante una terminación TLS en un
+proxy, enviando la cabecera X-Forwarded-Proto: https.
+
+Comprobación real (petición con cabecera X-Forwarded-Proto: https):
+  form action de /login  ->  https://127.0.0.1:8123/login
+  recursos absolutos      ->  https://fonts.googleapis.com/... (https)
+Sin la cabecera (acceso http directo):
+  form action de /login  ->  http://127.0.0.1:8123/login
+
+Es decir: cuando el proxy declara que la petición llegó por https, Laravel genera
+las URLs del formulario en https (el formulario no se envía por http en ese
+escenario).
+
+Limitación declarada: esto es una SIMULACIÓN por cabecera; no se ha validado un
+certificado TLS real ni redirección HSTS en producción.
+
+Conclusión: APROBADO (con la limitación anterior documentada).

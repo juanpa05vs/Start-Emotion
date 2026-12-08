@@ -236,13 +236,18 @@ class ValidacionCientificaController extends Controller
      * apóstrofo para que la hoja de cálculo lo trate como texto y no lo
      * ejecute. Es la salida de la defensa: aunque un id o una etiqueta
      * llegase así a la base, este archivo no puede propagar una fórmula.
+     *
+     * La comprobación ignora espacios, tabuladores y saltos de línea iniciales:
+     * las hojas de cálculo los descartan y evalúan el resto, así que
+     * «" =1+1"» era una evasión del filtro anterior.
      */
     private function sanearCSV(?string $valor): string
     {
         $valor = (string) $valor;
+        $sinEspaciosIniciales = ltrim($valor);
 
-        return $valor !== ''
-            && in_array($valor[0], ['=', '+', '-', '@'], true)
+        return $sinEspaciosIniciales !== ''
+            && in_array($sinEspaciosIniciales[0], ['=', '+', '-', '@'], true)
                 ? "'".$valor
                 : $valor;
     }

@@ -1,0 +1,2 @@
+PHP Deprecated:  Constant PDO::MYSQL_ATTR_SSL_CA is deprecated since 8.5, use Pdo\Mysql::ATTR_SSL_CA instead in C:\Users\juanp\Start-Emotion\vendor\laravel\framework\config\database.php on line 61
+PHP Deprecated:  Constant PDO::MYSQL_ATTR_SSL_CA is deprecated since 8.5, use Pdo\Mysql::ATTR_SSL_CA instead in C:\Users\juanp\Start-Emotion\vendor\laravel\framework\config\database.php on line 81

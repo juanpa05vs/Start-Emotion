@@ -1,0 +1,19 @@
+CP-11 · Cuestionario / formulario emocional incompleto
+Usuario: estudiante.prueba@example.com (id 6) con sesión activa.
+Petición real: POST /emociones (Accept: application/json) omitiendo campos.
+
+Caso A (sin ningún campo):
+  HTTP 422
+  errors: {
+    "emocion": ["Elige cómo te sientes."],
+    "energia": ["Indica tu nivel de energía."]
+  }
+
+Caso B (solo emocion=ansioso, sin energia):
+  HTTP 422
+  errors: { "energia": ["Indica tu nivel de energía."] }
+
+Verificación en BD: no se insertó ninguna fila en registros_emociones.
+
+Conclusión: APROBADO. El servidor identifica los campos obligatorios faltantes y
+no persiste un registro inválido.

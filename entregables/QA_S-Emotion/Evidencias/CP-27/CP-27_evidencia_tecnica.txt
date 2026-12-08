@@ -1,0 +1,17 @@
+CP-27 · Límite de intentos de inicio de sesión (throttle)
+Ruta: POST /login con middleware `throttle:10,1` (10 solicitudes por minuto).
+
+Prueba real: 12 intentos POST /login consecutivos con credenciales incorrectas
+(qa.throttle@example.com / incorrecta) y token CSRF válido:
+  intentos 1-10  -> HTTP 200 (rechazo por credenciales, vuelve a /login)
+  intento 11     -> HTTP 429
+  intento 12     -> HTTP 429
+Respuesta 429: página "429 · UN MOMENTO — Demasiadas solicitudes" con cabecera
+  Retry-After: 49 (segundos restantes de la ventana).
+
+Verificación de liberación: tras esperar a que expirara la ventana (62 s), un
+nuevo POST /login con credenciales válidas volvió a procesarse:
+  resultado -> redirección a /dashboard (sesión iniciada), sin 429.
+
+Conclusión: APROBADO. El límite se aplica a los 10 intentos y se libera al
+expirar la ventana.

@@ -1,0 +1,7 @@
+ID_Anonimizado,Minijuego,Latencia_Promedio_MS,Frecuencia_Tapping_Hz,Tiempo_Total_MS,Conteo_Rectificaciones,Errores_Cometidos,Puntaje_Integridad,Emocion_Objetivo_Real,Prediccion_RandomForest,Diagnostico_Correcto,Timestamp_Captura
+TESVB-1FFFC809,codigo_anomalo,700.00,2.00,20000,0,0,90,alegria,alegria,1,"2026-10-29 16:16:28"
+TESVB-1FFFC809,codigo_anomalo,3000.00,0.50,30000,6,2,30,frustracion,frustracion,1,"2026-10-29 16:16:28"
+TESVB-1FFFC809,codigo_anomalo,600.00,2.20,50000,3,0,70,ansiedad,ansiedad,1,"2026-10-29 16:16:28"
+TESVB-1FFFC809,codigo_anomalo,2800.00,0.70,50000,2,0,20,tristeza,tristeza,1,"2026-10-29 16:16:28"
+TESVB-1FFFC809,codigo_anomalo,1200.00,1.00,30000,2,0,100,neutralidad,neutralidad,1,"2026-10-29 16:16:28"
+TESVB-1FFFC809,codigo_anomalo,900.00,2.50,20000,4,2,85,alegria,ansiedad,0,"2026-10-29 16:16:28"

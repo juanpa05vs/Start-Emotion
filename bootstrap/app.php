@@ -34,8 +34,12 @@ return Application::configure(basePath: dirname(__DIR__))
         // asset() y en los Location: de redirección. Tampoco en
         // X-Forwarded-For: no es necesario aquí y su cadena (Render/Cloudflare)
         // es ambigua para el throttle por IP.
+        // `at` se omite a propósito: TrustProxies resuelve los proxies confiables
+        // desde config('trustedproxy.proxies') en tiempo de petición, cuando el
+        // contenedor ya tiene el servicio `config` disponible. Llamar a
+        // config() aquí (durante withMiddleware) puede provocar
+        // "Target class [config] does not exist".
         $middleware->trustProxies(
-            at: config('trustedproxy.proxies'),
             headers: Request::HEADER_X_FORWARDED_PROTO,
         );
 

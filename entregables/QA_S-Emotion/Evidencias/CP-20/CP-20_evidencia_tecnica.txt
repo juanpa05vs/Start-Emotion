@@ -1,0 +1,24 @@
+CP-20 · Profesional autorizado consulta datos compartidos (consentimiento vigente)
+Profesional: profesional.prueba@example.com (id 3, "Profesional Uno Prueba", rol Psicólogo).
+Estudiante: estudiante.prueba@example.com (id 6, "Estudiante A Prueba").
+
+Flujo real ejecutado:
+1. P1 abre /psicologia/invitaciones y genera un código: `9APMKTQP`
+   (vence 29/10/2026). Mensaje: "Código generado...".
+2. La estudiante A entra en /mi-privacidad y canjea el código seleccionando
+   únicamente el alcance "registros" (sus registros diarios).
+   Mensaje: "Listo. Tu profesional ya puede ver lo que elegiste compartir."
+3. Verificación en BD (SQLite QA): se crea consentimiento id 2
+   (estudiante_id=6, profesional_id=3, alcance=["registros"], sin revocar) y la
+   invitación id 1 queda con usada_en/usada_por=6.
+4. P1 abre /psicologia/pacientes: aparece SOLO "Estudiante A Prueba"
+   con "Registros diarios" (B no aparece: su consentimiento es con P2).
+5. P1 abre /psicologia/pacientes/2 (la ficha): muestra los 3 registros reales
+   de A:
+     15/10/2026  entusiasta  100%  estrés 25.00
+     15/10/2026  felicidad     1%  estrés  5.00
+     15/10/2026  ansioso      50%  estrés 85.00
+   Las secciones que A no autorizó (evaluaciones, actividad) no aportan datos.
+
+Conclusión: APROBADO. El profesional solo accede a lo explícitamente autorizado
+y la vista respeta el alcance del consentimiento.
